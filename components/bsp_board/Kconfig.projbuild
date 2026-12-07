@@ -1,0 +1,138 @@
+menu "Desk Media Controller — Board Configuration"
+
+    menu "Display Geometry & Bus Timing"
+
+        config DMC_LCD_H_RES
+            int "Display horizontal resolution (pixels)"
+            default 320
+            range 1 480
+            help
+                Logical horizontal width in target landscape orientation (320 for ILI9341).
+
+        config DMC_LCD_V_RES
+            int "Display vertical resolution (pixels)"
+            default 240
+            range 1 480
+            help
+                Logical vertical height in target landscape orientation (240 for ILI9341).
+
+        config DMC_LCD_PCLK_HZ
+            int "i80 parallel write pixel clock (Hz)"
+            default 10000000
+            range 1000000 20000000
+            help
+                Write strobe clock frequency for the 8-bit 8080 bus.
+                10 MHz is conservative and reliable for jumper-wired setups; can be tuned up to 20 MHz.
+
+    endmenu
+
+    menu "8080 Parallel Display & Shared Touch GPIO Pins"
+
+        config DMC_PIN_LCD_WR
+            int "LCD_WR (Write strobe) GPIO"
+            default 4
+            range 0 33
+
+        config DMC_PIN_LCD_RS
+            int "LCD_RS / Touch XM (ADC1_CH4) GPIO"
+            default 32
+            range 0 39
+            help
+                Display Data/Command (RS/DC) pin, multiplexed with resistive touch X- (ADC1_CH4, Wi-Fi safe).
+
+        config DMC_PIN_LCD_CS
+            int "LCD_CS / Touch YP (ADC1_CH5) GPIO"
+            default 33
+            range 0 39
+            help
+                Display Chip Select (active LOW), multiplexed with resistive touch Y+ (ADC1_CH5, Wi-Fi safe).
+
+        config DMC_PIN_LCD_RST
+            int "LCD_RST (Hardware Reset) GPIO"
+            default 20
+            range 0 33
+
+        config DMC_PIN_LCD_D0
+            int "LCD_D0 / Touch XP GPIO"
+            default 13
+            range 0 33
+            help
+                Data bit 0, multiplexed with resistive touch X+ (bidirectional).
+
+        config DMC_PIN_LCD_D1
+            int "LCD_D1 / Touch YM GPIO"
+            default 14
+            range 0 33
+            help
+                Data bit 1, multiplexed with resistive touch Y- (bidirectional).
+
+        config DMC_PIN_LCD_D2
+            int "LCD_D2 GPIO"
+            default 27
+            range 0 33
+
+        config DMC_PIN_LCD_D3
+            int "LCD_D3 GPIO"
+            default 26
+            range 0 33
+
+        config DMC_PIN_LCD_D4
+            int "LCD_D4 GPIO"
+            default 25
+            range 0 33
+
+        config DMC_PIN_LCD_D5
+            int "LCD_D5 GPIO"
+            default 22
+            range 0 33
+
+        config DMC_PIN_LCD_D6
+            int "LCD_D6 GPIO"
+            default 21
+            range 0 33
+
+        config DMC_PIN_LCD_D7
+            int "LCD_D7 GPIO"
+            default 19
+            range 0 33
+
+    endmenu
+
+    menu "Resistive Touch Calibration (12-bit ADC Baseline)"
+
+        config DMC_TOUCH_CAL_LEFT
+            int "Touch calibration LEFT raw ADC value"
+            default 464
+            range 0 4095
+            help
+                Portrait baseline left boundary scaled to 12-bit ESP32 ADC (Uno 116 * 4).
+
+        config DMC_TOUCH_CAL_RIGHT
+            int "Touch calibration RIGHT raw ADC value"
+            default 3616
+            range 0 4095
+            help
+                Portrait baseline right boundary scaled to 12-bit ESP32 ADC (Uno 904 * 4).
+
+        config DMC_TOUCH_CAL_TOP
+            int "Touch calibration TOP raw ADC value"
+            default 320
+            range 0 4095
+            help
+                Portrait baseline top boundary scaled to 12-bit ESP32 ADC (Uno 80 * 4).
+
+        config DMC_TOUCH_CAL_BOTTOM
+            int "Touch calibration BOTTOM raw ADC value"
+            default 3612
+            range 0 4095
+            help
+                Portrait baseline bottom boundary scaled to 12-bit ESP32 ADC (Uno 903 * 4).
+
+        config DMC_TOUCH_PRESSURE_THRESHOLD
+            int "Minimum touch pressure threshold (raw Z delta)"
+            default 250
+            range 10 4095
+
+    endmenu
+
+endmenu

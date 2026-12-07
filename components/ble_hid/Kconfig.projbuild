@@ -1,0 +1,18 @@
+menu "Desk Media Controller — BLE HID"
+
+    config DMC_BLE_DEVICE_NAME
+        string "BLE GAP device name"
+        default "Desk Media Ctrl"
+        help
+            Name advertised over Bluetooth LE. Keep <= 18 characters so it fits inside a
+            single 31-byte legacy advertising packet alongside Flags, HID UUID (0x1812),
+            and Generic HID Appearance (0x03C0).
+
+    config DMC_BLE_KEY_HOLD_MS
+        int "Media key press hold duration (ms)"
+        default 50
+        range 10 200
+        help
+            Delay in milliseconds between sending the key-down and key-up HID Input Reports.
+
+endmenu

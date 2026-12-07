@@ -1,0 +1,15 @@
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
+*.zip
+*.prev
+*.log
+eim_config.toml
+companion/windows/target/
+companion/macos/desk_media_sync
+AGENTS.md

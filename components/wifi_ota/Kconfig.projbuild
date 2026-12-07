@@ -1,0 +1,32 @@
+menu "Desk Media Controller — Wi-Fi & OTA"
+
+    config DMC_WIFI_SSID
+        string "Default Wi-Fi SSID (optional)"
+        default ""
+        help
+            Optional compile-time Wi-Fi SSID. Leave blank to provision via the Setup
+            SoftAP web portal (saved in NVS, which overrides this default).
+
+    config DMC_WIFI_PASSWORD
+        string "Default Wi-Fi Password (optional)"
+        default ""
+        help
+            Optional compile-time Wi-Fi passphrase paired with DMC_WIFI_SSID.
+
+    config DMC_WIFI_SETUP_AP_SSID
+        string "Setup SoftAP SSID"
+        default "DeskMediaCtrl-Setup"
+        help
+            Open Wi-Fi network started when no credentials are saved or STA connection fails.
+
+    config DMC_WIFI_STA_MAX_RETRIES
+        int "STA reconnect retries before falling back to Setup AP"
+        default 5
+        range 1 20
+
+    config DMC_HTTP_PORT
+        int "HTTP / WebSocket server port"
+        default 80
+        range 1 65535
+
+endmenu

@@ -1,0 +1,6 @@
+## IDF Component Manager manifest for the `main` component.
+## Hardware-driver dependencies live in the components that use them
+## (e.g. components/bsp_display/idf_component.yml), not here.
+dependencies:
+  idf:
+    version: ">=5.5.0"

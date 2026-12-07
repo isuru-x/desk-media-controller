@@ -1,0 +1,6 @@
+## IDF Component Manager manifest for bsp_display.
+## The component manager downloads these into managed_components/ at CMake time.
+dependencies:
+  idf:
+    version: ">=5.5.0"
+  espressif/esp_lcd_ili9341: "^2.0.1"

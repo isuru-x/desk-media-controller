@@ -1,0 +1,20 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "app_controller.c"
+        "touch_calibration.c"
+    INCLUDE_DIRS "."
+    PRIV_REQUIRES
+        app_update
+        ble_hid
+        bsp_board
+        bsp_display
+        bsp_touch
+        media_sync
+        ui_lvgl
+        wifi_ota
+        esp_partition
+        esp_psram
+        nvs_flash
+        spi_flash
+)

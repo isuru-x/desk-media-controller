@@ -1,0 +1,52 @@
+menu "Desk Media Controller — Display Panel"
+
+    config DMC_LCD_MAX_TRANSFER_LINES
+        int "Max display lines per DMA transfer"
+        default 20
+        range 1 240
+        help
+            On ESP32 the i80 bus is emulated by the I2S peripheral, which needs 2 bytes of
+            internal DMA RAM per pixel byte (8-bit bus). A larger value means fewer, bigger
+            transfers but more internal RAM: RAM = 320 * lines * 2 * 2 bytes (+ a scratch strip).
+            20 lines -> ~25 KB for the I2S format buffer. Keep this modest: Wi-Fi and BLE
+            need internal RAM too.
+
+    config DMC_LCD_SWAP_XY
+        bool "Swap X/Y (portrait -> landscape)"
+        default y
+        help
+            The ILI9341 is natively 240x320 portrait. Swapping X/Y yields 320x240 landscape.
+
+    config DMC_LCD_MIRROR_X
+        bool "Mirror X axis"
+        default n
+        help
+            Flip horizontally. Tune together with Mirror Y until the test-pattern "F" reads
+            correctly and the red square is top-left.
+
+    config DMC_LCD_MIRROR_Y
+        bool "Mirror Y axis"
+        default n
+
+    config DMC_LCD_COLOR_ORDER_BGR
+        bool "Panel uses BGR colour order"
+        default y
+        help
+            Most MCUFRIEND-style ILI9341 shields are BGR. If the test shows red and blue
+            swapped, toggle this.
+
+    config DMC_LCD_INVERT_COLORS
+        bool "Invert colours"
+        default n
+        help
+            Enable if the test pattern looks like a photo negative (white background shows black).
+
+    config DMC_LCD_SWAP_COLOR_BYTES
+        bool "Swap RGB565 byte order on the bus"
+        default y
+        help
+            ESP32 is little-endian but the ILI9341 expects the high byte first. With this on,
+            the i80 driver swaps bytes in hardware so you can pass plain uint16_t RGB565 values.
+            If every colour looks wrong in a "scrambled" (not just red/blue swapped) way, toggle it.
+
+endmenu

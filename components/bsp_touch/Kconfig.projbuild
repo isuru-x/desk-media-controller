@@ -1,0 +1,30 @@
+menu "Desk Media Controller — Touch Panel"
+
+    config DMC_TOUCH_SWAP_XY
+        bool "Swap raw X/Y axes (portrait touch -> landscape display)"
+        default y
+        help
+            Enable when the display is rotated to landscape (320x240) while the resistive
+            touchscreen's native axes remain portrait (240x320).
+
+    config DMC_TOUCH_INVERT_X
+        bool "Invert mapped X coordinate"
+        default y
+        help
+            Flip landscape X left-to-right if touching the left edge reports X near 319.
+
+    config DMC_TOUCH_INVERT_Y
+        bool "Invert mapped Y coordinate"
+        default n
+        help
+            Flip landscape Y top-to-bottom if touching the top edge reports Y near 239.
+
+    config DMC_TOUCH_SAMPLES
+        int "ADC samples per axis (median filter)"
+        default 5
+        range 3 9
+        help
+            Number of ADC1 conversions taken per axis read; the median is kept to reject
+            contact bounce and single-sample noise. Odd values (5 or 7) work best.
+
+endmenu
